@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff5f9e, #2b0a3d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", sans-serif;
+    overflow: hidden;
+    perspective: 1200px;
+    color: white;
+}
+
+/* CARD */
+.card {
+    background: rgba(0,0,0,0.35);
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    transform-style: preserve-3d;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 2.6rem;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+button {
+    padding: 14px 35px;
+    border: none;
+    border-radius: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transform: translateZ(40px);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: translateZ(60px) scale(1.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.yes {
+    background: #ff4d88;
+    color: white;
+}
+
+.no {
+    background: #444;
+    color: white;
+}
+
+/* FLOAT */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* SHAKE */
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+/* TEDDY */
+.teddy {
+    position: fixed;
+    font-size: 7rem;
+    bottom: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 1s ease;
+}
+
+.teddy.run {
+    bottom: 20%;
+}
+
+.teddy.hug {
+    font-size: 15rem;
+    bottom: 50%;
+    transform: translate(-50%, 50%) scale(1.2);
+}
+
+/* BANNER */
+.banner {
+    position: fixed;
+    top: 20%;
+    background: #ff1744;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-size: 1.6rem;
+    display: none;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* PARTICLES */
+.particle {
+    position: fixed;
+    font-size: 1.5rem;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MESSAGE */
+.message {
+    position: fixed;
+    top: 15%;
+    font-size: 2.5rem;
+    opacity: 0;
+    animation: pop 1s ease forwards;
+}
+
+@keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+        <button class="yes" onclick="yes()">YES 💘</button>
+        <button class="no" onclick="no()">NO ❌</button>
+    </div>
+</div>
+
+<div class="teddy" id="teddy">🧸</div>
+<div class="banner" id="banner">WRONG ANSWER 😤</div>
+
+<script>
+function no() {
+    const card = document.getElementById("card");
+    card.classList.add("shake");
+
+    const teddy = document.getElementById("teddy");
+    teddy.classList.add("run");
+
+    const banner = document.getElementById("banner");
+    banner.style.display = "block";
+
+    setTimeout(() => card.classList.remove("shake"), 500);
+}
+
+function yes() {
+    document.getElementById("card").style.display = "none";
+
+    const msg = document.createElement("div");
+    msg.className = "message";
+    msg.innerText = "YAY! THANKS MY LOVE ❤️";
+    document.body.appendChild(msg);
+
+    const teddy = document.getElementById("teddy");
+    teddy.classList.add("hug");
+
+    const emojis = ["🎈","🌸","🌹","💖","💕"];
+    for (let i = 0; i < 40; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p
