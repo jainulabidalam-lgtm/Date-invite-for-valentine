@@ -6,13 +6,8 @@
 <title>Be My Valentine ❤️</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
 body {
+    margin: 0;
     height: 100vh;
     background: radial-gradient(circle at top, #ff5f9e, #2b0a3d);
     display: flex;
@@ -24,14 +19,12 @@ body {
     color: white;
 }
 
-/* CARD */
 .card {
     background: rgba(0,0,0,0.35);
-    padding: 50px;
+    padding: 45px;
     border-radius: 30px;
     text-align: center;
     box-shadow: 0 40px 80px rgba(0,0,0,0.5);
-    transform-style: preserve-3d;
     animation: float 3s ease-in-out infinite;
 }
 
@@ -52,37 +45,23 @@ button {
     border-radius: 40px;
     font-size: 1.2rem;
     cursor: pointer;
-    transform: translateZ(40px);
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.3s;
 }
 
 button:hover {
-    transform: translateZ(60px) scale(1.1);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    transform: scale(1.1);
 }
 
-.yes {
-    background: #ff4d88;
-    color: white;
-}
+.yes { background: #ff4d88; color: white; }
+.no  { background: #444; color: white; }
 
-.no {
-    background: #444;
-    color: white;
-}
-
-/* FLOAT */
 @keyframes float {
     0% { transform: translateY(0); }
     50% { transform: translateY(-12px); }
     100% { transform: translateY(0); }
 }
 
-/* SHAKE */
-.shake {
-    animation: shake 0.4s;
-}
-
+.shake { animation: shake 0.4s; }
 @keyframes shake {
     0% { transform: translateX(0); }
     25% { transform: translateX(-10px); }
@@ -91,7 +70,6 @@ button:hover {
     100% { transform: translateX(0); }
 }
 
-/* TEDDY */
 .teddy {
     position: fixed;
     font-size: 7rem;
@@ -101,17 +79,13 @@ button:hover {
     transition: all 1s ease;
 }
 
-.teddy.run {
-    bottom: 20%;
-}
-
+.teddy.run { bottom: 20%; }
 .teddy.hug {
     font-size: 15rem;
     bottom: 50%;
     transform: translate(-50%, 50%) scale(1.2);
 }
 
-/* BANNER */
 .banner {
     position: fixed;
     top: 20%;
@@ -120,10 +94,8 @@ button:hover {
     border-radius: 40px;
     font-size: 1.6rem;
     display: none;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
 }
 
-/* PARTICLES */
 .particle {
     position: fixed;
     font-size: 1.5rem;
@@ -131,22 +103,14 @@ button:hover {
 }
 
 @keyframes fall {
-    from {
-        transform: translateY(-10vh) rotate(0deg);
-        opacity: 1;
-    }
-    to {
-        transform: translateY(110vh) rotate(360deg);
-        opacity: 0;
-    }
+    from { transform: translateY(-10vh); opacity: 1; }
+    to { transform: translateY(110vh); opacity: 0; }
 }
 
-/* MESSAGE */
 .message {
     position: fixed;
     top: 15%;
     font-size: 2.5rem;
-    opacity: 0;
     animation: pop 1s ease forwards;
 }
 
@@ -162,8 +126,8 @@ button:hover {
 <div class="card" id="card">
     <h1>Will you be my Valentine? 💖</h1>
     <div class="buttons">
-        <button class="yes" onclick="yes()">YES 💘</button>
-        <button class="no" onclick="no()">NO ❌</button>
+        <button class="yes" onclick="onYes()">YES 💘</button>
+        <button class="no" onclick="onNo()">NO ❌</button>
     </div>
 </div>
 
@@ -171,20 +135,17 @@ button:hover {
 <div class="banner" id="banner">WRONG ANSWER 😤</div>
 
 <script>
-function no() {
+function onNo() {
     const card = document.getElementById("card");
     card.classList.add("shake");
 
-    const teddy = document.getElementById("teddy");
-    teddy.classList.add("run");
-
-    const banner = document.getElementById("banner");
-    banner.style.display = "block";
+    document.getElementById("teddy").classList.add("run");
+    document.getElementById("banner").style.display = "block";
 
     setTimeout(() => card.classList.remove("shake"), 500);
 }
 
-function yes() {
+function onYes() {
     document.getElementById("card").style.display = "none";
 
     const msg = document.createElement("div");
@@ -192,8 +153,7 @@ function yes() {
     msg.innerText = "YAY! THANKS MY LOVE ❤️";
     document.body.appendChild(msg);
 
-    const teddy = document.getElementById("teddy");
-    teddy.classList.add("hug");
+    document.getElementById("teddy").classList.add("hug");
 
     const emojis = ["🎈","🌸","🌹","💖","💕"];
     for (let i = 0; i < 40; i++) {
@@ -201,4 +161,10 @@ function yes() {
         p.className = "particle";
         p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
         p.style.left = Math.random() * 100 + "vw";
-        p
+        document.body.appendChild(p);
+    }
+}
+</script>
+
+</body>
+</html>
